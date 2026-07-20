@@ -12,7 +12,9 @@ import {
   serverTimestamp,
 } from "firebase/firestore";
 
-import { db } from "@/firebase";
+import { signOut } from "firebase/auth";
+
+import { db, auth } from "@/firebase";
 
 import useUserStore from "@/store/userStore";
 
@@ -113,8 +115,12 @@ export default function DonePage() {
         clearAll();
 
 
-        // Logout user setelah berhasil submit
+        // Logout dari Zustand
         logout();
+
+
+        // Logout dari Firebase Authentication
+        await signOut(auth);
 
 
         setSuccess(true);
@@ -192,11 +198,15 @@ export default function DonePage() {
                 <motion.div
 
                   initial={{
+
                     opacity: 0,
+
                   }}
 
                   animate={{
+
                     opacity: 1,
+
                   }}
 
                   className="space-y-6"

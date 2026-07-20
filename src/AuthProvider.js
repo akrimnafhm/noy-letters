@@ -8,33 +8,54 @@ import { auth } from "@/firebase";
 
 import useUserStore from "@/store/userStore";
 
+
 export default function AuthProvider({ children }) {
 
-  const setUser = useUserStore((state) => state.setUser);
+  const setUser = useUserStore(
+    (state) => state.setUser
+  );
 
-  const clearUser = useUserStore((state) => state.clearUser);
+  const logout = useUserStore(
+    (state) => state.logout
+  );
+
 
   useEffect(() => {
 
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
+    const unsubscribe = onAuthStateChanged(
 
-      if (user) {
+      auth,
 
-        setUser({
-          name: user.displayName,
-          email: user.email,
-          photo: user.photoURL,
-        });
+      (user) => {
 
-      } else {
+        if (user) {
 
-        clearUser();
+          setUser({
+
+            name: user.displayName,
+
+            email: user.email,
+
+            photo: user.photoURL,
+
+          });
+
+        } else {
+
+          logout();
+
+        }
+
       }
-    });
+
+    );
+
 
     return () => unsubscribe();
 
-  }, []);
+  }, [setUser, logout]);
+
 
   return children;
+
 }
